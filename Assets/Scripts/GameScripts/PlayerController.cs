@@ -14,11 +14,25 @@ public class PlayerController : MonoBehaviour
 
 
 
+    public float rayDrawDistance = 50f;
+    public Color rayColor = Color.red;
+
+
+
     // Update is called once per frame
     void Update()
     {
+        DrawDebugLine();
         GetInput();
         controling();
+    }
+
+    public void DrawDebugLine()
+    {
+        Vector3 originPoint = projectileSpawner.transform.position;
+        Vector3 destinationPoint = (gameObject.transform.forward * rayDrawDistance);
+
+        Debug.DrawRay(originPoint, destinationPoint, rayColor);
     }
 
     public void controling()

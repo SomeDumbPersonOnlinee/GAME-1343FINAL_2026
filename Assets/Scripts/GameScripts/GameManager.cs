@@ -49,11 +49,9 @@ public class GameManager : MonoBehaviour
         pause = kb.pKey.wasPressedThisFrame;
     }
 
-    public void getProjectileValues(int pTotal, int sMAX, int cMAX, int sped, int comb)
+    public void getProjectileValues(int pTotal, int sped, int comb)
     {
         Score = pTotal;
-        HighestCombo = cMAX;
-        HighestSpeed = sMAX;
         Speed = sped;
         ComboScore = comb;
     }

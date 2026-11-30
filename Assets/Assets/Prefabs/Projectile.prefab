@@ -334,8 +334,9 @@ MonoBehaviour:
   gameTarget: {fileID: 4178578337102143059, guid: b5002d4205ebbc149880b1ffce0bf40d, type: 3}
   combos: 0
   TotalPoints: 0
-  MaxCombo: 0
-  MaxSpeed: 0
+  projectileTrans: {fileID: 2301340824538731630}
+  rayDistance: 500
+  rayColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!54 &3689154188424833801
 Rigidbody:
   m_ObjectHideFlags: 0

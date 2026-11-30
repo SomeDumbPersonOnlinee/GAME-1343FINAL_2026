@@ -3226,7 +3226,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 972801465}
   m_CullTransparentMesh: 1
---- !u!1001 &1133960131
+--- !u!1001 &1131276983
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -3235,16 +3235,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 988336744641899683, guid: b5002d4205ebbc149880b1ffce0bf40d, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 988336744641899683, guid: b5002d4205ebbc149880b1ffce0bf40d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 988336744641899683, guid: b5002d4205ebbc149880b1ffce0bf40d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 988336744641899683, guid: b5002d4205ebbc149880b1ffce0bf40d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4364,7 +4360,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.098039225, g: 0, b: 0.96470594, a: 1}
+  m_Color: {r: 0.09803924, g: 0.3687337, b: 0.9647059, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5956,4 +5952,4 @@ SceneRoots:
   - {fileID: 1672643761}
   - {fileID: 1727196169}
   - {fileID: 606133053}
-  - {fileID: 1133960131}
+  - {fileID: 1131276983}
