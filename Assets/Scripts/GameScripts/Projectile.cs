@@ -6,7 +6,6 @@ public class Projectile : MonoBehaviour
 {
     public int Speed = 5;
     public bool FacingTarget = false;
-    public GameObject gameTarget;
 
     public int combos = 0;
     public int TotalPoints = 0;
@@ -36,18 +35,47 @@ public class Projectile : MonoBehaviour
                 StrikeApose();
             }
         }
+        PerformTheRaycast();
         DrawDebugLine();
-        performRaycast();
         updateGMValues();
     }
 
+    public void PerformTheRaycast()
+    {
+        RaycastHit hit;
+        bool hasHit = Physics.Raycast(projectileTrans.position, projectileTrans.forward, out hit, rayDistance);
+        bool hitVeryClose = Physics.Raycast(projectileTrans.position, projectileTrans.forward, out hit, rayDistance - 45);
 
+        //For Target
+        if (hasHit)
+        {
+            TargetTrigger tt = hit.collider.gameObject.GetComponentInParent<TargetTrigger>();
+            if(tt)
+            {
+                Debug.Log("Raycast has hit target, POSE NOW!");
+                FacingTarget = true;
+            }
+            else
+            {
+                FacingTarget = false;
+            }
+        }
+
+        //For Rico
+        if (hitVeryClose)
+        {
+            //Hitting in time
+
+            //Failing to hit in time
+        }
+    }
+    
     //Inputs and numbers
     public void GetInput()
     {
         Keyboard kb = Keyboard.current;
 
-        pose = kb.spaceKey.wasPressedThisFrame;
+        pose = kb.tKey.wasPressedThisFrame;
     }
     public void updateGMValues()
     {
@@ -62,29 +90,10 @@ public class Projectile : MonoBehaviour
         Debug.DrawRay(originPoint, destinationPoint, rayColor);
     }
 
-    public void performRaycast()
-    {
-        RaycastHit hit;
-        bool hasHit = Physics.Raycast(projectileTrans.position, projectileTrans.transform.position, out hit, rayDistance);
-
-        if (hasHit)
-        {
-            Debug.Log("Projectile is going towards " + hit.collider.gameObject.name);
-
-            TargetTrigger tt = hit.collider.gameObject.GetComponentInParent<TargetTrigger>();
-            if (tt)
-            {
-                Debug.Log("THE TARGET, POSE NOW");
-                FacingTarget = true;
-            }
-
-        }
-    }
-
     public void StrikeApose()
     {
-        Debug.Log("Posed. Score should be = " + TotalPoints);
         TotalPoints += 10;
+        Debug.Log("Posed. Score should be = " + TotalPoints);
     }
 
     //Projectile goes boom

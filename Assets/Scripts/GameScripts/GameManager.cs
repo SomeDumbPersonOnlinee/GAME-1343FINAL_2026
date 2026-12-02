@@ -21,7 +21,15 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI HighestComboField;
     public TextMeshProUGUI HighestSpeedField;
 
+
+
+    public string rankText;
+    public string commentText;
+    public TextMeshProUGUI Rank;
+    public TextMeshProUGUI Comment;
+
     bool pause = false;
+    bool gameIsPaused = false;
 
 
     private void Awake()
@@ -31,6 +39,8 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        GetInput();
+        //Keeps the highest Value
         if(ComboScore < HighestCombo)
         {
             HighestCombo = ComboScore;
@@ -39,6 +49,24 @@ public class GameManager : MonoBehaviour
         {
             HighestSpeed = Speed;
         }
+
+        //Gives the Comment and Rank
+        if(QuotaScore > Score)
+        {
+            rankText = "L";
+            commentText = "Yikes... Do better";
+        }
+        else
+        {
+            rankText = "W";
+            commentText = "You have the skills to pay my bills (please do)";
+        }
+        //Pausing
+        if(pause)
+        {
+            pauseTheGame();
+        }
+
         UpdateUI();
     }
 
@@ -48,14 +76,13 @@ public class GameManager : MonoBehaviour
 
         pause = kb.pKey.wasPressedThisFrame;
     }
-
     public void getProjectileValues(int pTotal, int sped, int comb)
     {
         Score = pTotal;
         Speed = sped;
         ComboScore = comb;
     }
-
+    
     public void UpdateUI()
     {
         QuotaScoreField.text = QuotaScore.ToString();
@@ -65,6 +92,21 @@ public class GameManager : MonoBehaviour
 
         HighestComboField.text = HighestCombo.ToString();
         HighestSpeedField.text = HighestSpeed.ToString();
+        rankText = Rank.ToString();
+        commentText = Comment.ToString();
     }
 
+    public void pauseTheGame()
+    {
+        //Unpause
+        if (gameIsPaused)
+        {
+            Debug.Log("Unpaused");
+
+            return;
+        }
+
+        Debug.Log("Paused");
+        gameIsPaused = true;
+    }
 }
